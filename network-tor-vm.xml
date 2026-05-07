@@ -1,0 +1,13 @@
+<network xmlns:dnsmasq='http://libvirt.org/schemas/network/dnsmasq/1.0'>
+  <name>tor-vm</name>
+  <bridge name='virbr-tor' stp='off' delay='0'/>
+  <ip address='10.99.0.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='10.99.0.10' end='10.99.0.100'/>
+    </dhcp>
+  </ip>
+  <dnsmasq:options>
+    <dnsmasq:option value='dhcp-option=option:router,10.99.0.1'/>
+    <dnsmasq:option value='dhcp-option=option:dns-server,10.99.0.1'/>
+  </dnsmasq:options>
+</network>

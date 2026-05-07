@@ -1,0 +1,19 @@
+DataDirectory /var/lib/tor-vm
+PidFile /run/tor-vm/tor.pid
+RunAsDaemon 0
+
+VirtualAddrNetworkIPv4 10.192.0.0/10
+AutomapHostsOnResolve 1
+AutomapHostsSuffixes .onion,.exit
+
+TransPort 10.99.0.1:9040 IsolateClientAddr IsolateSOCKSAuth IsolateClientProtocol IsolateDestPort IsolateDestAddr
+DNSPort 10.99.0.1:5353 IsolateClientAddr IsolateSOCKSAuth IsolateClientProtocol IsolateDestPort IsolateDestAddr
+
+SocksPort 0
+ControlPort 0
+
+ClientUseIPv6 0
+ClientPreferIPv6ORPort 0
+
+AvoidDiskWrites 1
+Log notice syslog
